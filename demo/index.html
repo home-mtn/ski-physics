@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Ski Whiteface | ski-physics</title>
+<meta name="description" content="Ski real terrain in your browser. A demo of ski-physics, an open source physics engine for skiing.">
+<style>
+  html, body { margin: 0; height: 100%; overflow: hidden; background: #c3d8ee; color: #16202a; font: 15px/1.4 system-ui, sans-serif; }
+  canvas { display: block; touch-action: none; }
+  .panel { position: fixed; padding: 10px 14px; border-radius: 10px; background: #ffffffd9; }
+  #speed { left: 16px; bottom: 16px; font-variant-numeric: tabular-nums; }
+  #speed b { font-size: 30px; line-height: 1; }
+  #help { right: 16px; bottom: 16px; display: grid; grid-template-columns: auto auto; gap: 2px 12px; }
+  #help dt { font-weight: 600; } #help dd { margin: 0; }
+  #about { left: 16px; top: 16px; max-width: 20em; }
+  #about a { color: inherit; }
+  #about small { display: block; opacity: .75; }
+  #message { left: 50%; top: 30%; transform: translateX(-50%); font-size: 18px; }
+  [hidden] { display: none !important; }
+  @media (pointer: coarse) { .keys { display: none; } }
+  @media (pointer: fine) { .touch { display: none; } }
+  @media (max-width: 640px) { #about small { display: none; } .panel { padding: 8px 12px; } }
+</style>
+<div id="about" class="panel">Whiteface Mountain, New York <small>Made with <a href="https://github.com/home-mtn/ski-physics">ski-physics</a> and <a href="https://github.com/home-mtn/ski-terrain">ski-terrain</a>. Elevation: U.S. Geological Survey 3DEP. Not affiliated with the ski area.</small></div>
+<div id="speed" class="panel"><b id="mph">0</b> mph<br><span id="drop">0 ft down</span></div>
+<dl id="help" class="panel">
+  <dt class="keys">← →</dt><dd class="keys">Turn</dd>
+  <dt class="keys">↑</dt><dd class="keys">Push, then tuck</dd>
+  <dt class="keys">↓</dt><dd class="keys">Brake</dd>
+  <dt class="keys">Space</dt><dd class="keys">Hold and release to jump</dd>
+  <dt class="keys">R</dt><dd class="keys">Back to the top</dd>
+  <dt class="touch">Hold a side</dt><dd class="touch">Turn</dd>
+  <dt class="touch">Hold both</dt><dd class="touch">Brake</dd>
+</dl>
+<div id="message" class="panel">Loading the mountain…</div>
+<script type="module" src="./main.js"></script>
+</html>

@@ -1,0 +1,39 @@
+{
+  "name": "ski-physics",
+  "version": "0.1.0",
+  "description": "Realistic ski physics and an animated 3D skier for JavaScript games and simulations",
+  "keywords": ["ski", "skiing", "physics", "simulation", "animation", "game", "gamedev", "threejs", "terrain"],
+  "homepage": "https://github.com/home-mtn/ski-physics#readme",
+  "bugs": "https://github.com/home-mtn/ski-physics/issues",
+  "repository": { "type": "git", "url": "git+https://github.com/home-mtn/ski-physics.git" },
+  "license": "MIT",
+  "author": "home-mtn",
+  "type": "module",
+  "sideEffects": false,
+  "exports": {
+    ".": { "types": "./types/index.d.ts", "default": "./src/index.js" },
+    "./three": { "types": "./types/three.d.ts", "default": "./src/three.js" },
+    "./skier.glb": "./assets/skier.glb",
+    "./package.json": "./package.json"
+  },
+  "files": ["src", "types", "assets"],
+  "engines": { "node": ">=22" },
+  "scripts": {
+    "demo": "vite demo",
+    "build:demo": "vite build demo --base ./ --outDir ../site --emptyOutDir",
+    "test": "node --test \"test/*.test.js\"",
+    "test:package": "node test/package.mjs",
+    "record": "node test/record.mjs",
+    "types": "tsc -p .",
+    "prepack": "npm run types"
+  },
+  "peerDependencies": { "three": ">=0.160.0" },
+  "peerDependenciesMeta": { "three": { "optional": true } },
+  "devDependencies": {
+    "@types/node": "^22.0.0",
+    "@types/three": "^0.188.0",
+    "three": "^0.188.0",
+    "typescript": "^5.9.0",
+    "vite": "^7.0.0"
+  }
+}

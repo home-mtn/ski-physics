@@ -1,0 +1,3 @@
+Terrain data from ski-terrain.
+
+Elevation: U.S. Geological Survey 3DEP (public domain). https://www.usgs.gov/3d-elevation-program

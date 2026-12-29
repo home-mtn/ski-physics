@@ -1,0 +1,47 @@
+{
+ "format": 1,
+ "grid": {
+  "x0": 1.0,
+  "y0": 1.0,
+  "dx": 2.0,
+  "dy": 2.0,
+  "nx": 2390,
+  "ny": 1431
+ },
+ "coef": {
+  "rows": 1455,
+  "cols": 2414,
+  "z0": 348.0,
+  "scale": 0.01,
+  "r00": 37907,
+  "pad": 12
+ },
+ "z_min": 350.0,
+ "z_max": 1482.0,
+ "snow_sigma_m": 3.0,
+ "surface_codes": {
+  "OFF_TRAIL": 0,
+  "GROOMED": 1,
+  "UNGROOMED": 2,
+  "TREES": 3,
+  "OUT_OF_BOUNDS": 255
+ },
+ "files": {
+  "coef": "coef.b64.txt",
+  "surface": "surface.b64.txt"
+ },
+ "attribution": "Elevation: U.S. Geological Survey 3DEP",
+ "sources": [
+  {
+   "id": "usgs-3dep",
+   "name": "U.S. Geological Survey, 3D Elevation Program (3DEP)",
+   "license": "Public domain",
+   "url": "https://www.usgs.gov/3d-elevation-program",
+   "attribution": "Elevation: U.S. Geological Survey 3DEP",
+   "files": [
+    "coef.b64.txt",
+    "surface.b64.txt"
+   ]
+  }
+ ]
+}
