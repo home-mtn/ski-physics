@@ -1,7 +1,7 @@
 /**
  * The 3D skier, for three.js.
  *
- * three.js has y pointing up, so a place that's (x east, y north, z up) in the simulation is (x, z, -y) here.
+ * In three.js, y points up. A place at (x, y, z) in the simulation is at (x, z, -y) here.
  *
  * @module
  */
@@ -96,11 +96,13 @@ export class Skier {
  * Downloads the skier.
  *
  * @param {object} [options]
- * @param {string | URL} [options.url] Where `skier.glb` is, if you host it yourself.
+ * @param {string | URL} [options.url] Where `skier.glb` is. You need this with Vite, or if you host the file yourself.
  * @param {Partial<Record<Part, import("three").ColorRepresentation>>} [options.colors] See {@link Skier.setColors}.
  * @returns {Promise<Skier>}
  */
 export async function loadSkier({ url = new URL("../assets/skier.glb", import.meta.url), colors = {} } = {}) {
-  const { scene } = await new GLTFLoader().loadAsync(String(url));
+  const { scene } = await new GLTFLoader().loadAsync(String(url)).catch(cause => {
+    throw new Error(`Couldn't load the skier from ${url}. If you use Vite, pass the url option, as the ski-physics README shows.`, { cause });
+  });
   return new Skier(scene).setColors(colors);
 }

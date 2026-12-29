@@ -1,7 +1,7 @@
 /**
  * Works out how a skier's body moves: leaning into turns, bending over bumps, planting poles, tucking and falling.
  *
- * It uses no motion capture and no graphics library. Everything here is in the skier's own axes: x is to their
+ * It doesn't need a graphics library. Everything here is in the skier's own axes: x is to their
  * left, y is up out of the snow and z is forward along the skis, in meters, from a point on the snow between the
  * boots.
  *

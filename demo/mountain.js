@@ -5,7 +5,7 @@ const TILE = 256; // m
 const LEVELS = [[180, 2], [500, 4], [1200, 16], [Infinity, 32]]; // closer than this many meters, a point every so many
 const SKIRT = 12; // m that the edges of a tile hang down, to hide gaps next to a rougher one
 
-// Bright grains on a gray background, so you can tell how fast the snow goes by
+// Uneven snow, so you can see how fast it goes by
 function grain() {
   const size = 256, data = new Uint8Array(size * size * 4);
   const noise = cells => {

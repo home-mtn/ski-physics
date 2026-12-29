@@ -1,4 +1,4 @@
-// Ski Whiteface Mountain. Everything about skiing is in the few lines between "The skier" and "Drawing".
+// Ski Whiteface Mountain. The part that uses ski-physics is under "The skier".
 import * as THREE from "three";
 import { KeyboardControls, SURFACE, SkierAnimator, SkierParams, SkierSim, assistEdge, loadTerrain, snowConditions } from "../src/index.js";
 import { loadSkier, toThree } from "../src/three.js";

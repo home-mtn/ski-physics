@@ -1,8 +1,8 @@
 {
   "name": "ski-physics",
   "version": "0.1.0",
-  "description": "Realistic ski physics and an animated 3D skier for JavaScript games and simulations",
-  "keywords": ["ski", "skiing", "physics", "simulation", "animation", "game", "gamedev", "threejs", "terrain"],
+  "description": "Ski physics and an animated 3D skier for JavaScript games and simulations",
+  "keywords": ["ski", "skiing", "physics", "simulation", "animation", "procedural-animation", "game", "gamedev", "threejs", "gltf", "3d"],
   "homepage": "https://github.com/home-mtn/ski-physics#readme",
   "bugs": "https://github.com/home-mtn/ski-physics/issues",
   "repository": { "type": "git", "url": "git+https://github.com/home-mtn/ski-physics.git" },

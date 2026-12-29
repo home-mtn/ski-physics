@@ -1,5 +1,5 @@
 /**
- * How the day's snow skis: ice, powder, slush, cold and so on.
+ * How the weather changes the snow, from ice to deep powder.
  *
  * @module
  */
@@ -10,19 +10,19 @@ import { DEFAULT_SNOW } from "./params.js";
 /** @typedef {import("./params.js").SurfaceName} SurfaceName */
 
 /**
- * - `packed`: firm, dry snow. The defaults
+ * - `packed`: firm, dry snow. On the trails, this is the default snow
  * - `packedPowder`: packed, with a little loose snow on top
  * - `powder`: fresh and deep
  * - `manmade`: dense snow from snow guns
  * - `icy`: fast, and hard to hold an edge on. Off trail it's a crust that breaks
  * - `spring`: soft and slow on the trails, firm and smooth off them
- * - `wet`: rained on. The slowest
+ * - `wet`: rained on, with the most friction
  * - `thin`: barely covered
  *
  * @typedef {"packed" | "packedPowder" | "powder" | "manmade" | "icy" | "spring" | "wet" | "thin"} Condition
  */
 
-// mu, sink, hold and safeSpeed multiply the plain snow's. On trails, drag is added to it
+// These multiply the plain snow's numbers, except drag on the trails, which is added
 const TRAIL = {
   packed: {}, packedPowder: { drag: 0.03, safeSpeed: 1.05 }, powder: { drag: 0.22, hold: 0.92 }, manmade: { hold: 0.9 },
   icy: { mu: 0.8, hold: 0.77, safeSpeed: 0.95 }, spring: { mu: 1.2, drag: 0.12, hold: 0.9 }, wet: { mu: 1.3, drag: 0.1, hold: 0.85 },
@@ -30,7 +30,7 @@ const TRAIL = {
 };
 // Grooming breaks up ice, so it's worse where nobody has groomed
 const UNGROOMED = { ...TRAIL, icy: { mu: 0.7, hold: 0.62, safeSpeed: 0.92 } };
-// Off the trails. Anything not listed here only depends on how much fresh snow there is
+// Off the trails. Conditions that aren't here only depend on how much fresh snow there is
 const WILD = {
   icy: { mu: 0.9, sink: 0.7, drag: 0.7, hold: 0.8, safeSpeed: 0.8 }, spring: { mu: 1.1, sink: 0.4, drag: 0.6, hold: 1.2, safeSpeed: 1.15 },
   wet: { mu: 1.3, sink: 1.2, hold: 0.9, safeSpeed: 0.9 },

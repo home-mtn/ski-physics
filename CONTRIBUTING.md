@@ -39,11 +39,11 @@ By contributing, you agree to license your work under the [MIT license](LICENSE)
 
 ## Changing the physics
 
-`test/fixtures/runs.json` has 15 recorded runs on a made-up hill: where the skier was, how fast they were going and how
-they fell. The tests replay them and expect the same result, so any change to how the skier moves makes them fail.
+`test/fixtures/runs.json` has 15 recorded runs on a made-up hill, with the skier's position and speed and any falls. The
+tests replay them and expect the same result, so they fail if the skier moves any differently.
 
-That's deliberate. If you didn't mean to change the skiing, you have a bug. If you did, record the runs again, and say in
-the pull request what's better and how you can tell.
+If you didn't mean to change the skiing, look for a bug. If you did, record the runs again, and say in the pull request
+what's better and how you can tell.
 
 ```sh
 npm run record
@@ -59,7 +59,7 @@ This is for maintainers.
 3. Publish it. The [release workflow](.github/workflows/release.yml) runs the tests and uploads the package to npm, and the
    [demo workflow](.github/workflows/demo.yml) updates the demo.
 
-npm never lets you replace a version, so if something is wrong, fix it and release the next one.
+You can't replace a version on npm, so if something is wrong, fix it and release a new one.
 
 ## AI agents
 

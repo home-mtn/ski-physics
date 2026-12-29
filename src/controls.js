@@ -29,7 +29,7 @@
  * @property {boolean} [brake]
  * @property {boolean} [push]
  * @property {boolean} [jump] Hold it to crouch. Letting go jumps.
- * @property {boolean} [fine] Makes left, right and the pivots more gentle.
+ * @property {boolean} [fine] Makes left, right and the pivots gentler.
  */
 
 function approach(value, target, rate, dt) {

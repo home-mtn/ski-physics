@@ -34,7 +34,7 @@ import { SURFACE } from "./params.js";
  */
 
 /**
- * Everything about the skier at one moment.
+ * Where the skier is, how they're moving and what the snow is doing to them.
  *
  * @typedef {object} SkierState
  * @property {number} t Seconds since the last reset.
@@ -50,7 +50,7 @@ import { SURFACE } from "./params.js";
  * @property {number} edgeCmd The edge angle the controls asked for.
  * @property {number} slipAngle
  * @property {number} leanRequired How far the body has to lean to balance the turn.
- * @property {number} overlean How much further than that the skis are tipped.
+ * @property {number} overlean How much further than that the skis are tipped over.
  * @property {number} overleanTimer Seconds spent leaning too far.
  * @property {number} leg How far the body is above its normal height over the skis, in meters. Negative is crouched.
  * @property {number} balance 0 is steady. At 1 the skier falls.
@@ -100,6 +100,7 @@ const LOOK_WEIGHTS = [0.8535533905932737, 0.5, 0.14644660940672624], LOOK_EVERY 
 
 const LONGEST_STEP = 1 / 200; // s
 
+/** Simulates one skier. */
 export class SkierSim {
   /**
    * @param {import("./terrain.js").Terrain} terrain

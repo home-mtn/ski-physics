@@ -62,7 +62,7 @@ test("the model follows the bones on the hill", () => {
   }, 6);
 });
 
-test("colors", () => {
+test("each skier has their own colors", () => {
   const skier = new Skier(file.scene).setColors({ jacket: "#ff0000" }), other = skier.clone();
   other.setColors({ jacket: "#00ff00" });
   assert.equal(skier._materials.get("jacket").color.getHexString(), "ff0000");
