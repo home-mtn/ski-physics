@@ -2,8 +2,9 @@
 name: Demo
 
 on:
-  release:
-    types: [published]
+  push:
+    branches: [main]
+    paths: ['demo/**', 'src/**', 'assets/**', 'package-lock.json']
   workflow_dispatch:
 
 permissions:

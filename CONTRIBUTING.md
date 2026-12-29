@@ -56,8 +56,9 @@ This is for maintainers.
 1. Run `npm version patch --no-git-tag-version`, or `minor` for new features, and merge the change to `main`.
 2. Create a [GitHub release](https://github.com/home-mtn/ski-physics/releases/new) with a new tag that matches the version,
    such as `v0.1.1`.
-3. Publish it. The [release workflow](.github/workflows/release.yml) runs the tests and uploads the package to npm, and the
-   [demo workflow](.github/workflows/demo.yml) updates the demo.
+3. Publish it. The [release workflow](.github/workflows/release.yml) runs the tests and uploads the package to npm.
+
+The [demo](https://home-mtn.github.io/ski-physics/) updates on its own when a change to it reaches `main`.
 
 You can't replace a version on npm, so if something is wrong, fix it and release a new one.
 
