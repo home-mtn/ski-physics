@@ -15,14 +15,15 @@
   #about { left: 16px; top: 16px; max-width: 20em; }
   #about a { color: inherit; }
   #about small { display: block; opacity: .75; }
+  #snow { font: inherit; margin-top: 6px; padding: 4px; border: 1px solid #16202a55; border-radius: 6px; background: #fff; color: inherit; }
   #message { left: 50%; top: 30%; transform: translateX(-50%); font-size: 18px; }
   [hidden] { display: none !important; }
   @media (pointer: coarse) { .keys { display: none; } }
   @media (pointer: fine) { .touch { display: none; } }
-  @media (max-width: 640px) { #about small { display: none; } .panel { padding: 8px 12px; } }
+  @media (max-width: 640px) { #about small { display: none; } #help { top: 72px; bottom: auto; left: 16px; right: auto; } .panel { padding: 8px 12px; } }
 </style>
 <div id="about" class="panel">Whiteface Mountain, New York <small>Made with <a href="https://github.com/home-mtn/ski-physics">ski-physics</a> and <a href="https://github.com/home-mtn/ski-terrain">ski-terrain</a>. Elevation: U.S. Geological Survey 3DEP. Not affiliated with the ski area.</small></div>
-<div id="speed" class="panel"><b id="mph">0</b> mph<br><span id="drop">0 ft down</span></div>
+<div id="speed" class="panel"><b id="mph">0</b> mph<br><span id="drop">0 ft down</span><br><label>Snow <select id="snow"></select></label></div>
 <dl id="help" class="panel">
   <dt class="keys">← →</dt><dd class="keys">Turn</dd>
   <dt class="keys">↑</dt><dd class="keys">Push, then tuck</dd>

@@ -140,11 +140,24 @@ export class SkierParams extends Settings {
     super();
     const { snow = {}, ...rest } = overrides;
     for (const name of Object.keys(rest)) if (!(name in DEFAULTS)) throw new Error(`Unknown parameter: ${name}`);
-    for (const name of Object.keys(snow)) if (!(name in SURFACE)) throw new Error(`Unknown surface: ${name}`);
     Object.assign(this, DEFAULTS, rest);
     /** @type {Record<number, Snow>} By surface code. */
     this.snow = {};
-    for (const [name, code] of Object.entries(SURFACE)) this.snow[code] = { ...DEFAULT_SNOW[name], ...snow[name] };
+    for (const [name, code] of Object.entries(SURFACE)) this.snow[code] = { ...DEFAULT_SNOW[name] };
+    this.setSnow(snow);
+  }
+
+  /**
+   * Changes the snow, even in the middle of a run. What you leave out stays as it is.
+   *
+   * @param {Partial<Record<SurfaceName, Partial<Snow>>>} snow Your own numbers, or the result of `snowConditions`.
+   */
+  setSnow(snow) {
+    for (const [name, change] of Object.entries(snow)) {
+      if (!(name in SURFACE)) throw new Error(`Unknown surface: ${name}`);
+      Object.assign(this.snow[SURFACE[name]], change);
+    }
+    return this;
   }
 
   get maxEdgeAngle() { return rad(this.maxEdgeAngleDeg); }

@@ -6,7 +6,8 @@ Ski physics and an animated 3D skier for JavaScript games and simulations.
 
 ![A skier in a blue jacket carving down a snowy mountain, leaving two tracks behind](docs/images/carving.jpg)
 
-- **Physics:** carving, skidding, braking, jumps, landings and falls, on any terrain and several kinds of snow.
+- **Physics:** carving, skidding, braking, jumps, landings and falls, on any terrain, from ice to deep
+  powder.
 - **Animation:** the skier leans into turns, bends over bumps, plants poles, tucks and falls, all worked out from the
   physics. There are no animation clips.
 - **A skier:** a rigged 3D model with a helmet, goggles and modern gear. You can change every color.
@@ -82,6 +83,20 @@ with `npm install` and `npm run demo`.
 [docs/skier.md](docs/skier.md) has the parts you can color, the bones, and how to use the skier in Blender, Unity or
 Godot.
 
+## Change the snow
+
+<!-- test: node -->
+```js
+import { SkierParams, snowConditions } from "ski-physics";
+
+const params = new SkierParams({ snow: snowConditions({ condition: "icy" }) });
+params.setSnow(snowConditions({ condition: "powder", temperature: -12, fresh: 25 })); // while skiing
+```
+
+`condition` can be `packed`, `packedPowder`, `powder`, `manmade`, `icy`, `spring`, `wet` or `thin`. Each one changes the
+friction, how well the edges hold and how fast you can go before the skis chatter. Trails, ungroomed snow and off-trail
+snow each react in their own way. `temperature` is in °C, and snow colder than -4 is slower. `fresh` is new snow in cm.
+
 ## Use real terrain
 
 ```sh
@@ -94,7 +109,7 @@ to get trails and trees too. That data comes from OpenStreetMap, which has its o
 [license terms](https://github.com/home-mtn/ski-terrain/blob/main/DataUsage.md).
 
 Without `--osm`, everything counts as off trail, which skis like soft, slow snow. The [demo](demo/main.js) shows how to
-make it groomed.
+change that.
 
 ## Coordinates
 
@@ -104,7 +119,7 @@ left turns are positive. three.js has y pointing up, and `toThree` converts betw
 ## Tune it
 
 `new SkierParams({ mass: 65, sidecutRadius: 12, snow: { GROOMED: { mu: 0.03 } } })` changes what you list and keeps the
-rest. [src/params.js](src/params.js) explains every setting.
+rest. [src/params.js](src/params.js) explains every setting, including friction.
 
 To make a game more forgiving, lower `stability`. At 0, only leaning too far, hitting the ground too hard or hitting
 trees can make the skier fall.

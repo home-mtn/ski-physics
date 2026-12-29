@@ -1,4 +1,5 @@
 export { SURFACE, DEFAULTS, DEFAULT_SNOW, SkierParams } from "./params.js";
+export { snowConditions } from "./snow.js";
 export { KeyboardControls, assistEdge } from "./controls.js";
 export { SplineTerrain, FunctionTerrain, decodeTerrain, loadTerrain } from "./terrain.js";
 export { SkierSim } from "./sim.js";
@@ -7,6 +8,7 @@ export { BODY, SkierPose, rootBasis } from "./pose.js";
 export { BONES, bonesOf } from "./bones.js";
 
 /** @typedef {import("./params.js").Snow} Snow */
+/** @typedef {import("./snow.js").Condition} Condition */
 /** @typedef {import("./params.js").SurfaceName} SurfaceName */
 /** @typedef {import("./params.js").ParamOverrides} ParamOverrides */
 /** @typedef {import("./controls.js").Controls} Controls */

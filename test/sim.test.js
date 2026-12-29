@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
-import { FunctionTerrain, KeyboardControls, SURFACE, SkierParams, SkierSim } from "../src/index.js";
+import { FunctionTerrain, KeyboardControls, SURFACE, SkierParams, SkierSim, snowConditions } from "../src/index.js";
 import { loadRecorded, replay } from "./replay.js";
 
 const { recorded, hill } = await loadRecorded();
@@ -59,6 +59,41 @@ test("skiing off the edge of the terrain stops the skier", () => {
   sim.reset(0, 0, 0, 10);
   let s; for (let i = 0; i < 400; i++) s = sim.step({}, 1 / 200);
   assert.ok(s.outOfBounds && s.speed === 0 && s.x < 10.2);
+});
+
+// How far a skier coasts on the flat, in meters
+const coast = (day, surface = SURFACE.GROOMED) => {
+  const sim = new SkierSim(slope(0, { surface }), new SkierParams({ stability: 0, snow: snowConditions(day) }));
+  sim.reset(0, 0, 0, 10);
+  while (sim.state.speed > 0.05) sim.step({}, 1 / 200);
+  return sim.state.x;
+};
+
+test("the day's snow changes how far you glide", () => {
+  const plain = coast({});
+  const farthest = ["icy", "packed", "packedPowder", "spring", "wet"].map(condition => coast({ condition: /** @type {any} */ (condition) }));
+  farthest.reduce((a, b) => { assert.ok(b < a, `${farthest}`); return b; });
+  assert.ok(coast({ temperature: -20 }) < 0.75 * plain, "cold snow is slow");
+  assert.ok(coast({ condition: "powder", fresh: 30 }, SURFACE.OFF_TRAIL) < 0.6 * plain, "and so is deep powder");
+});
+
+test("a plain day is the default snow on the trails", () => {
+  const { GROOMED, UNGROOMED } = snowConditions(), { snow } = new SkierParams();
+  assert.deepEqual([GROOMED, UNGROOMED], [snow[SURFACE.GROOMED], snow[SURFACE.UNGROOMED]]);
+  assert.throws(() => snowConditions({ condition: /** @type {any} */ ("slush") }), /Unknown condition: slush/);
+});
+
+test("an edge slips more on ice", () => {
+  const slip = condition => { const sim = new SkierSim(slope(15), new SkierParams({ stability: 0, snow: snowConditions({ condition }) })); sim.reset(0, 0, 0, 15); let most = 0; for (let i = 0; i < 400; i++) most = Math.max(most, Math.abs(sim.step({ edge: 0.6 }, 1 / 200).slipAngle)); return most; };
+  assert.ok(slip("icy") > 1.1 * slip("packed"), `${slip("icy")} and ${slip("packed")} rad`);
+});
+
+test("the snow can change in the middle of a run", () => {
+  const params = new SkierParams(), sim = new SkierSim(slope(0), params);
+  sim.reset(0, 0, 0, 10); sim.advance({}, 0.5);
+  const before = sim.state.longForce;
+  params.setSnow(snowConditions({ condition: "wet" })); sim.advance({}, 0.1);
+  assert.ok(sim.state.longForce > 1.25 * before);
 });
 
 test("a typo in a setting is an error", () => {

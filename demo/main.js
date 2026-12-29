@@ -1,6 +1,6 @@
 // Ski Whiteface Mountain. Everything about skiing is in the few lines between "The skier" and "Drawing".
 import * as THREE from "three";
-import { KeyboardControls, SURFACE, SkierAnimator, SkierParams, SkierSim, assistEdge, loadTerrain } from "../src/index.js";
+import { KeyboardControls, SURFACE, SkierAnimator, SkierParams, SkierSim, assistEdge, loadTerrain, snowConditions } from "../src/index.js";
 import { loadSkier, toThree } from "../src/three.js";
 import { Mountain } from "./mountain.js";
 import { Spray, Tracks } from "./snow.js";
@@ -12,11 +12,21 @@ const [terrain, skier] = await Promise.all([loadTerrain(new URL("whiteface/terra
   $("message").textContent = `Couldn't load the demo. ${error.message}`;
   throw error;
 });
-// The elevation doesn't say where the trails are, so pretend the whole mountain is groomed
-terrain.surface.forEach((code, k) => { if (code !== SURFACE.OUT_OF_BOUNDS) terrain.surface[k] = SURFACE.GROOMED; });
 
 // ---- The skier ----
 const params = new SkierParams({ stability: 0.5 }); // easier to stay up
+const SNOW = {
+  "Groomed": { condition: "packed" }, "Packed powder": { condition: "packedPowder", fresh: 5 }, "Icy": { condition: "icy" },
+  "Very cold": { condition: "packed", temperature: -20 }, "Spring": { condition: "spring", temperature: 8 }, "Wet": { condition: "wet", temperature: 2 },
+  "Powder, off trail": { condition: "powder", fresh: 30, surface: SURFACE.OFF_TRAIL },
+};
+function pickSnow(name) {
+  const { surface = SURFACE.GROOMED, ...day } = SNOW[name];
+  params.setSnow(snowConditions(day));
+  // The elevation doesn't say where the trails are, so the whole mountain is one surface
+  terrain.surface.forEach((code, k) => { if (code !== SURFACE.OUT_OF_BOUNDS) terrain.surface[k] = surface; });
+}
+pickSnow("Groomed");
 const sim = new SkierSim(terrain, params), keys = new KeyboardControls(), animator = new SkierAnimator(terrain);
 let state = sim.state, down = 0;
 
@@ -87,10 +97,12 @@ function restart() {
 const held = { left: false, right: false, go: false, brake: false, jump: false };
 const KEYS = { ArrowLeft: "left", KeyA: "left", ArrowRight: "right", KeyD: "right", ArrowUp: "go", KeyW: "go", ArrowDown: "brake", KeyS: "brake", Space: "jump" };
 for (const type of ["keydown", "keyup"]) addEventListener(type, e => {
-  if (e.metaKey || e.ctrlKey || e.altKey) return;
+  if (e.metaKey || e.ctrlKey || e.altKey || e.target === $("snow")) return;
   if (KEYS[e.code]) { held[KEYS[e.code]] = type === "keydown"; e.preventDefault(); }
   if (type === "keydown" && e.code === "KeyR") restart();
 });
+$("snow").append(...Object.keys(SNOW).map(name => new Option(name)));
+$("snow").addEventListener("change", () => { pickSnow($("snow").value); $("snow").blur(); }); // so the arrow keys ski again
 const letGo = () => Object.keys(held).forEach(k => { held[k] = false; });
 addEventListener("blur", letGo);
 const touches = new Map(), touched = () => {
